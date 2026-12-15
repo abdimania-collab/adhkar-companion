@@ -1,95 +1,51 @@
-const KURSI = {
-  target: 1,
-  title: 'Ayat al-Kursi (2:255)',
-  ar: 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ',
-  tr: 'Allāhu lā ilāha illā Huwal-Ḥayyul-Qayyūm, lā taʾkhudhuhu sinatun wa lā nawm, lahu mā fis-samāwāti wa mā fil-arḍ, man dhalladhī yashfaʿu ʿindahu illā biʾidhnih, yaʿlamu mā bayna aydīhim wa mā khalfahum, wa lā yuḥīṭūna bishayʾin min ʿilmihi illā bimā shāʾ, wasiʿa kursiyyuhus-samāwāti wal-arḍ, wa lā yaʾūduhu ḥifẓuhumā, wa Huwal-ʿAliyyul-ʿAẓīm.',
-  en: 'Allah! There is no deity worthy of worship except Him, the Ever-Living, the Sustainer of all existence. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth. Who is it that can intercede with Him except by His permission? He knows what is before them and what will be after them, and they encompass not a thing of His knowledge except for what He wills. His Kursi extends over the heavens and the earth, and their preservation tires Him not. And He is the Most High, the Most Great.'
-};
+const contentArea = document.getElementById('contentArea');
+const progressWrap = document.getElementById('progressWrap');
+const progressFill = document.getElementById('progressFill');
+const themeBtn = document.getElementById('themeBtn');
+const resetAllBtn = document.getElementById('resetAllBtn');
 
-const Q1 = {
-  target: 3,
-  title: 'Surah Al-Ikhlāṣ (112)',
-  ar: 'قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ',
-  tr: 'Qul Huwallāhu Aḥad. Allāhuṣ-Ṣamad. Lam yalid wa lam yūlad. Wa lam yakun lahu kufuwan aḥad.',
-  en: 'Say, "He is Allah, [who is] One, Allah, the Eternal Refuge. He neither begets nor is born, nor is there to Him any equivalent."'
-};
+const apiBase = ['https:/', 'api.alquran.cloud', 'v1'].join('/');
+let currentTab = 'morning';
+const todayKey = new Date().toISOString().slice(0, 10);
+let state = JSON.parse(localStorage.getItem('adhkarState') || '{}');
+if (state.date !== todayKey) { state = { date: todayKey, counts: {}, free: 0 }; save(); }
+function save() { localStorage.setItem('adhkarState', JSON.stringify(state)); }
+function vib(ms) { if (navigator.vibrate) navigator.vibrate(ms || 25); }
 
-const Q2 = {
-  target: 3,
-  title: 'Surah Al-Falaq (113)',
-  ar: 'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ',
-  tr: 'Qul aʿūdhu birabbil-falaq. Min sharri mā khalaq. Wa min sharri ghāsiqin idhā waqab. Wa min sharrin-naffāthāti fil-ʿuqad. Wa min sharri ḥāsidin idhā ḥasad.',
-  en: 'Say, "I seek refuge in the Lord of daybreak from the evil of that which He created, and from the evil of darkness when it settles, and from the evil of the blowers in knots, and from the evil of an envier when he envies."'
-};
+if (localStorage.getItem('adhkarTheme') === 'dark') { document.body.classList.add('dark'); themeBtn.textContent = '☀️ Light'; }
+themeBtn.addEventListener('click', function() {
+  const d = document.body.classList.toggle('dark');
+  themeBtn.textContent = d ? '☀️ Light' : '🌙 Dark';
+  localStorage.setItem('adhkarTheme', d ? 'dark' : 'light');
+});
 
-const Q3 = {
-  target: 3,
-  title: 'Surah An-Nās (114)',
-  ar: 'قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ',
-  tr: 'Qul aʿūdhu birabbin-nās. Malikin-nās. Ilāhin-nās. Min sharril-waswāsil-khannās. Alladhī yuwaswisu fī ṣudūrin-nās. Minal-jinnati wan-nās.',
-  en: 'Say, "I seek refuge in the Lord of mankind, the Sovereign of mankind, the God of mankind, from the evil of the retreating whisperer who whispers [evil] into the breasts of mankind—from among the jinn and mankind."'
-};
+document.querySelectorAll('.tab').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.tab').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    currentTab = btn.dataset.tab;
+    render();
+  });
+});
 
 const DATA = {
   morning: new Array(
-    Object.assign({ id: 'm1' }, KURSI),
-    Object.assign({ id: 'm2' }, Q1),
-    Object.assign({ id: 'm3' }, Q2),
-    Object.assign({ id: 'm4' }, Q3),
-    {
-      id: 'm5',
-      target: 1,
-      title: 'Morning Remembrance',
-      ar: 'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ',
-      tr: 'Aṣbaḥnā wa aṣbaḥal-mulku lillāh, wal-ḥamdu lillāh, lā ilāha illAllāhu waḥdahu lā sharīka lah, lahul-mulku wa lahul-ḥamdu wa Huwa ʿalā kulli shayʾin Qadīr.',
-      en: 'We have reached the morning and at this very time all sovereignty belongs to Allah, and all praise is for Allah. None has the right to be worshipped except Allah alone, without partner; to Him belongs all sovereignty and praise and He is over all things omnipotent.'
-    },
-    {
-      id: 'm6',
-      target: 3,
-      title: 'Protection from All Harm',
-      ar: 'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ',
-      tr: 'Bismillāhilladhī lā yaḍurru maʿasmihi shayʾun fil-arḍi wa lā fis-samāʾi wa Huwas-Samīʿul-ʿAlīm.',
-      en: 'In the Name of Allah with Whose Name nothing is harmed on earth nor in the heavens, and He is the All-Hearing, the All-Knowing.'
-    },
-    {
-      id: 'm7',
-      target: 100,
-      title: 'Glorification & Praise',
-      ar: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',
-      tr: 'SubḥānAllāhi wa biḥamdih.',
-      en: 'Glory and praise be to Allah. (Whoever recites this 100 times in the morning and evening will have their sins forgiven even if they were like the foam of the sea.)'
-    }
+    { id: 'm1', target: 1, title: 'Ayat al-Kursi (2:255)', ref: '2:255', tr: 'Allāhu lā ilāha illā Huwal-Ḥayyul-Qayyūm, lā taʾkhudhuhu sinatun wa lā nawm...' },
+    { id: 'm2', target: 3, title: 'Surah Al-Ikhlāṣ (112)', surah: 112, tr: 'Qul Huwallāhu Aḥad. Allāhuṣ-Ṣamad. Lam yalid wa lam yūlad. Wa lam yakun lahu kufuwan aḥad.' },
+    { id: 'm3', target: 3, title: 'Surah Al-Falaq (113)', surah: 113, tr: 'Qul aʿūdhu birabbil-falaq. Min sharri mā khalaq. Wa min sharri ghāsiqin idhā waqab...' },
+    { id: 'm4', target: 3, title: 'Surah An-Nās (114)', surah: 114, tr: 'Qul aʿūdhu birabbin-nās. Malikin-nās. Ilāhin-nās. Min sharril-waswāsil-khannās...' },
+    { id: 'm5', target: 1, title: 'Morning Remembrance', ar: 'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ', tr: 'Aṣbaḥnā wa aṣbaḥal-mulku lillāh, wal-ḥamdu lillāh, lā ilāha illAllāhu waḥdahu lā sharīka lah, lahul-mulku wa lahul-ḥamdu wa Huwa ʿalā kulli shayʾin Qadīr.', en: 'We have reached the morning and at this very time all sovereignty belongs to Allah, and all praise is for Allah. None has the right to be worshipped except Allah alone, without partner; to Him belongs all sovereignty and praise and He is over all things omnipotent.' },
+    { id: 'm6', target: 3, title: 'Protection from Harm', ar: 'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ', tr: 'Bismillāhilladhī lā yaḍurru maʿasmihi shayʾun fil-arḍi wa lā fis-samāʾi wa Huwas-Samīʿul-ʿAlīm.', en: 'In the Name of Allah with Whose Name nothing is harmed on earth nor in the heavens, and He is the All-Hearing, the All-Knowing.' },
+    { id: 'm7', target: 100, title: 'Glorification & Praise', ar: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', tr: 'SubḥānAllāhi wa biḥamdih.', en: 'Glory and praise be to Allah. (Whoever says this 100 times in the morning and evening will have their sins forgiven even if they were like the foam of the sea.)' }
   ),
   evening: new Array(
-    Object.assign({ id: 'e1' }, KURSI),
-    Object.assign({ id: 'e2' }, Q1),
-    Object.assign({ id: 'e3' }, Q2),
-    Object.assign({ id: 'e4' }, Q3),
-    {
-      id: 'e5',
-      target: 1,
-      title: 'Evening Remembrance',
-      ar: 'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ',
-      tr: 'Amsaynā wa amsal-mulku lillāh, wal-ḥamdu lillāh, lā ilāha illAllāhu waḥdahu lā sharīka lah, lahul-mulku wa lahul-ḥamdu wa Huwa ʿalā kulli shayʾin Qadīr.',
-      en: 'We have reached the evening and at this very time all sovereignty belongs to Allah, and all praise is for Allah. None has the right to be worshipped except Allah alone, without partner; to Him belongs all sovereignty and praise and He is over all things omnipotent.'
-    },
-    {
-      id: 'e6',
-      target: 3,
-      title: 'Seeking Refuge',
-      ar: 'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ',
-      tr: 'Aʿūdhu bikalimātillāhit-tāmmāti min sharri mā khalaq.',
-      en: 'I seek refuge in the perfect words of Allah from the evil of that which He has created.'
-    },
-    {
-      id: 'e7',
-      target: 100,
-      title: 'Glorification & Praise',
-      ar: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',
-      tr: 'SubḥānAllāhi wa biḥamdih.',
-      en: 'Glory and praise be to Allah.'
-    }
+    { id: 'e1', target: 1, title: 'Ayat al-Kursi (2:255)', ref: '2:255', tr: 'Allāhu lā ilāha illā Huwal-Ḥayyul-Qayyūm...' },
+    { id: 'e2', target: 3, title: 'Surah Al-Ikhlāṣ (112)', surah: 112, tr: 'Qul Huwallāhu Aḥad. Allāhuṣ-Ṣamad...' },
+    { id: 'e3', target: 3, title: 'Surah Al-Falaq (113)', surah: 113, tr: 'Qul aʿūdhu birabbil-falaq...' },
+    { id: 'e4', target: 3, title: 'Surah An-Nās (114)', surah: 114, tr: 'Qul aʿūdhu birabbin-nās...' },
+    { id: 'e5', target: 1, title: 'Evening Remembrance', ar: 'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ', tr: 'Amsaynā wa amsal-mulku lillāh, wal-ḥamdu lillāh, lā ilāha illAllāhu waḥdahu lā sharīka lah.', en: 'We have reached the evening and at this very time all sovereignty belongs to Allah, and all praise is for Allah. None has the right to be worshipped except Allah alone, without partner.' },
+    { id: 'e6', target: 3, title: 'Seeking Refuge', ar: 'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ', tr: 'Aʿūdhu bikalimātillāhit-tāmmāti min sharri mā khalaq.', en: 'I seek refuge in the perfect words of Allah from the evil of that which He has created.' },
+    { id: 'e7', target: 100, title: 'Glorification & Praise', ar: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', tr: 'SubḥānAllāhi wa biḥamdih.', en: 'Glory and praise be to Allah.' }
   ),
   salah: new Array(
     { id: 's1', target: 3, title: 'Seeking Forgiveness', ar: 'أَسْتَغْفِرُ اللَّهَ', tr: 'Astaghfirullāh.', en: 'I seek the forgiveness of Allah.' },
@@ -97,18 +53,84 @@ const DATA = {
     { id: 's3', target: 33, title: 'Tasbīḥ', ar: 'سُبْحَانَ اللَّهِ', tr: 'SubḥānAllāh.', en: 'Glory be to Allah.' },
     { id: 's4', target: 33, title: 'Taḥmīd', ar: 'الْحَمْدُ لِلَّهِ', tr: 'Alḥamdulillāh.', en: 'All praise is for Allah.' },
     { id: 's5', target: 34, title: 'Takbīr', ar: 'اللَّهُ أَكْبَرُ', tr: 'Allāhu Akbar.', en: 'Allah is the Greatest.' },
-    Object.assign({ id: 's6' }, KURSI)
+    { id: 's6', target: 1, title: 'Ayat al-Kursi (2:255)', ref: '2:255', tr: 'Allāhu lā ilāha illā Huwal-Ḥayyul-Qayyūm...' }
   ),
   sleep: new Array(
-    Object.assign({ id: 'sl1' }, KURSI),
-    {
-      id: 'sl2',
-      target: 1,
-      title: 'Al-Baqarah (2:285–286)',
-      ar: 'آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ ۝ لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ',
-      tr: 'Āmanar-Rasūlu bimā unzila ilayhi mir-Rabbihī wal-muʾminūn, kullun āmana billāhi wa malāʾikatihī wa kutubihī wa rusulih, lā nufarriqu bayna aḥadim-mir-rusulih, wa qālū samiʿnā wa aṭaʿnā ghufrānaka Rabbanā wa ilaykal-maṣīr. Lā yukallifullāhu nafsan illā wusʿahā, lahā mā kasabat wa ʿalayhā maktasabat, Rabbanā lā tuʾākhidhnā in nasīnā aw akhṭaʾnā, Rabbanā wa lā taḥmil ʿalaynā iṣran kamā ḥamaltahū ʿalalladhīna min qablinā, Rabbanā wa lā tuḥammilnā mā lā ṭāqata lanā bih, waʿfu ʿannā waghfir lanā warḥamnā, Anta Mawlānā fanṣurnā ʿalal-qawmil-kāfirīn.',
-      en: 'The Messenger has believed in what was revealed to him from his Lord, and [so have] the believers. All of them have believed in Allah and His angels and His books and His messengers, [saying], "We make no distinction between any of His messengers." And they say, "We hear and we obey. [We seek] Your forgiveness, our Lord, and to You is the [final] destination." Allah does not charge a soul except [with that within] its capacity. It will have [the consequence of] what [good] it has gained, and it will bear [the consequence of] what [evil] it has earned. "Our Lord, do not impose blame upon us if we have forgotten or erred. Our Lord, and lay not upon us a burden like that which You laid upon those before us. Our Lord, and burden us not with that which we have no ability to bear. And pardon us; and forgive us; and have mercy upon us. You are our protector, so give us victory over the disbelieving people."'
-    },
-    { id: 'sl3', target: 1, title: 'Before Sleeping', ar: 'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا', tr: 'BismikAllāhumma amūtu wa aḥyā.', en: 'In Your Name, O Allah, I die and I live.' },
-    { id: 'sl4', target: 33, title: 'Bedtime Tasbīḥ', ar: 'سُبْحَانَ اللَّهِ', tr: 'SubḥānAllāh.', en: 'Glory be to Allah (33 times).' },
-    { id: 'sl5', target: 33, title: 'Bedtime Taḥmīd', ar: 'الْحَمْدُ لِلَّهِ', tr: 'Alḥamdulillāh.', en: 'All praise is for Allah (33 times).' },
+    { id: 'sl1', target: 1, title: 'Ayat al-Kursi (2:255)', ref: '2:255', tr: 'Allāhu lā ilāha illā Huwal-Ḥayyul-Qayyūm...' },
+    { id: 'sl2', target: 1, title: 'Al-Baqarah (2:285)', ref: '2:285', tr: 'Āmanar-Rasūlu bimā unzila ilayhi mir-Rabbihī wal-muʾminūn...' },
+    { id: 'sl3', target: 1, title: 'Al-Baqarah (2:286)', ref: '2:286', tr: 'Lā yukallifullāhu nafsan illā wusʿahā...' },
+    { id: 'sl4', target: 1, title: 'Before Sleeping', ar: 'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا', tr: 'BismikAllāhumma amūtu wa aḥyā.', en: 'In Your Name, O Allah, I die and I live.' },
+    { id: 'sl5', target: 33, title: 'Bedtime Tasbīḥ', ar: 'سُبْحَانَ اللَّهِ', tr: 'SubḥānAllāh.', en: 'Glory be to Allah (33 times).' },
+    { id: 'sl6', target: 33, title: 'Bedtime Taḥmīd', ar: 'الْحَمْدُ لِلَّهِ', tr: 'Alḥamdulillāh.', en: 'All praise is for Allah (33 times).' },
+    { id: 'sl7', target: 34, title: 'Bedtime Takbīr', ar: 'اللَّهُ أَكْبَرُ', tr: 'Allāhu Akbar.', en: 'Allah is the Greatest (34 times).' }
+  )
+};
+
+resetAllBtn.addEventListener('click', function() {
+  if (currentTab === 'tasbih') { state.free = 0; }
+  else { (DATA[currentTab] || new Array()).forEach(function(x) { state.counts[x.id] = 0; }); }
+  save(); vib(40); render();
+});
+
+function el(tag, cls, txt) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (txt !== undefined) e.textContent = txt;
+  return e;
+}
+
+async function fillQuranText(item, arEl, enEl) {
+  try {
+    if (item.ref) {
+      const r = await fetch(apiBase + '/ayah/' + item.ref + '/editions/quran-uthmani,en.sahih');
+      const d = await r.json();
+      item.ar = d.data[0].text;
+      item.en = d.data[1].text;
+    } else if (item.surah) {
+      const r = await fetch(apiBase + '/surah/' + item.surah + '/editions/quran-uthmani,en.sahih');
+      const d = await r.json();
+      item.ar = d.data[0].ayahs.map(function(a) { return a.text; }).join(' ۝ ');
+      item.en = d.data[1].ayahs.map(function(a) { return a.text; }).join(' ');
+    }
+    arEl.textContent = item.ar;
+    enEl.textContent = item.en;
+  } catch (e) {
+    enEl.textContent = 'Could not load full text offline.';
+  }
+}
+
+function render() {
+  contentArea.innerHTML = '';
+  if (currentTab === 'tasbih') {
+    progressWrap.style.display = 'none';
+    const c = state.free || 0;
+    const box = el('div', 'card tasbih');
+    const cir = el('button', 'circle', String(c));
+    cir.appendChild(el('span', '', 'TAP TO COUNT'));
+    cir.addEventListener('click', function() { state.free = (state.free || 0) + 1; save(); vib(state.free % 33 === 0 ? 80 : 25); render(); });
+    box.appendChild(el('div', 'badge', 'Cycle: ' + (c % 33) + ' / 33'));
+    box.appendChild(cir);
+    contentArea.appendChild(box);
+    return;
+  }
+  progressWrap.style.display = 'block';
+  const items = DATA[currentTab] || new Array();
+  let doneCount = 0;
+  items.forEach(function(item) {
+    const cur = state.counts[item.id] || 0;
+    const isDone = cur >= item.target;
+    if (isDone) doneCount += 1;
+    const card = el('div', 'card' + (isDone ? ' done' : ''));
+    const top = el('div', 'ctop');
+    top.appendChild(el('span', 'badge', item.title + ' • ' + item.target + 'x'));
+    const rst = el('button', 'rst', '↺');
+    rst.addEventListener('click', function(e) { e.stopPropagation(); state.counts[item.id] = 0; save(); render(); });
+    top.appendChild(rst);
+    const ar = el('div', 'ar', item.ar || 'Loading Arabic...');
+    ar.setAttribute('dir', 'rtl');
+    const tr = el('div', 'tr', item.tr);
+    const en = el('div', 'en', item.en || 'Loading full English translation...');
+    if (!item.ar || !item.en) fillQuranText(item, ar, en);
+    const tap = el('button', 'tap', isDone ? '✔️ Completed (' + cur + '/' + item.target + ')' : 'Tap to Count: ' + cur + ' / ' + item.target);
+    tap.addEventListener('click', function() {
+      if (cur < item.target) { state.counts[item.id] = cur + 1; save(); vib(state.counts[item.id] === item.target ? 75 : 25); render(); }
