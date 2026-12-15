@@ -5,264 +5,50 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Adhkar & Tasbih</title>
   <style>
-    :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --subtext: #334155;
-      --muted: #64748b;
-      --accent: #047857;
-      --accent-soft: #ecfdf5;
-      --accent-border: #a7f3d0;
-      --border: #e2e8f0;
-      --done-bg: #f0fdf4;
-    }
-    body.dark {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --subtext: #cbd5e1;
-      --muted: #94a3b8;
-      --accent: #10b981;
-      --accent-soft: #064e3b;
-      --accent-border: #065f46;
-      --border: #334155;
-      --done-bg: #052e16;
-    }
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      max-width: 600px;
-      margin: 0 auto;
-      padding: 20px 16px 60px;
-      background: var(--bg);
-      color: var(--text);
-      transition: background 0.2s, color 0.2s;
-      user-select: none;
-    }
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-    h1 {
-      margin: 0;
-      font-size: 24px;
-    }
-    .icon-btn {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      font-size: 13px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .tabs {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 16px;
-    }
-    .tab-btn {
-      flex: 1;
-      white-space: nowrap;
-      padding: 10px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--subtext);
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: #047857;
-      color: white;
-      border-color: #047857;
-    }
-    .progress-bar-wrap {
-      background: var(--border);
-      height: 8px;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 18px;
-    }
-    .progress-fill {
-      background: var(--accent);
-      height: 100%;
-      width: 0%;
-      transition: width 0.3s ease;
-    }
-    .cards-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .dhikr-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-      transition: background 0.2s, border-color 0.2s;
-    }
-    .dhikr-card.completed {
-      background: var(--done-bg);
-      border-color: var(--accent);
-    }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    .badge {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .reset-single {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 15px;
-      cursor: pointer;
-    }
-    .arabic {
-      font-size: 24px;
-      line-height: 1.95;
-      text-align: right;
-      margin: 8px 0 14px;
-      color: var(--text);
-    }
-    .translit {
-      font-size: 14px;
-      font-style: italic;
-      color: var(--accent);
-      margin-bottom: 10px;
-      line-height: 1.6;
-    }
-    .translation {
-      font-size: 14px;
-      color: var(--subtext);
-      line-height: 1.65;
-      margin-bottom: 16px;
-    }
-    .tap-area {
-      width: 100%;
-      padding: 14px;
-      border-radius: 12px;
-      border: none;
-      background: #047857;
-      color: white;
-      font-size: 17px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .dhikr-card.completed .tap-area {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent-border);
-    }
-    .free-tasbih {
-      text-align: center;
-      padding: 24px 16px;
-    }
-    .big-circle {
-      width: 200px;
-      height: 200px;
-      border-radius: 50%;
-      background: #047857;
-      color: white;
-      border: none;
-      font-size: 48px;
-      font-weight: 700;
-      margin: 20px auto;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      box-shadow: 0 8px 24px rgba(4, 120, 87, 0.3);
-      cursor: pointer;
-    }
-    .big-circle span {
-      font-size: 13px;
-      font-weight: 400;
-      opacity: 0.9;
-      margin-top: 4px;
-    }
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --sub: #334155; --muted: #64748b; --acc: #047857; --soft: #ecfdf5; --bdr: #e2e8f0; --done: #f0fdf4; }
+    body.dark { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --sub: #cbd5e1; --muted: #94a3b8; --acc: #10b981; --soft: #064e3b; --bdr: #334155; --done: #052e16; }
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px 16px 60px; background: var(--bg); color: var(--text); user-select: none; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    h1 { margin: 0; font-size: 24px; }
+    .btn { background: var(--card); color: var(--text); border: 1px solid var(--bdr); padding: 6px 12px; font-size: 13px; border-radius: 999px; cursor: pointer; }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px; }
+    .tab { flex: 1; white-space: nowrap; padding: 10px 12px; border-radius: 999px; border: 1px solid var(--bdr); background: var(--card); color: var(--sub); font-size: 14px; font-weight: 500; cursor: pointer; }
+    .tab.active { background: #047857; color: #fff; border-color: #047857; }
+    .bar { background: var(--bdr); height: 8px; border-radius: 999px; overflow: hidden; margin-bottom: 18px; }
+    .fill { background: var(--acc); height: 100%; width: 0%; transition: width 0.3s; }
+    .list { display: flex; flex-direction: column; gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--bdr); border-radius: 16px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .card.done { background: var(--done); border-color: var(--acc); }
+    .ctop { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .badge { font-size: 12px; font-weight: 600; color: var(--acc); background: var(--soft); padding: 4px 10px; border-radius: 999px; }
+    .rst { background: none; border: none; color: var(--muted); font-size: 15px; cursor: pointer; }
+    .ar { font-size: 24px; line-height: 1.95; text-align: right; margin: 8px 0 14px; }
+    .tr { font-size: 14px; font-style: italic; color: var(--acc); margin-bottom: 10px; line-height: 1.6; }
+    .en { font-size: 14px; color: var(--sub); line-height: 1.65; margin-bottom: 16px; }
+    .tap { width: 100%; padding: 14px; border-radius: 12px; border: none; background: #047857; color: #fff; font-size: 17px; font-weight: 600; cursor: pointer; }
+    .card.done .tap { background: var(--soft); color: var(--acc); border: 1px solid var(--acc); }
+    .tasbih { text-align: center; padding: 24px 16px; }
+    .circle { width: 200px; height: 200px; border-radius: 50%; background: #047857; color: #fff; border: none; font-size: 48px; font-weight: 700; margin: 20px auto; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; }
+    .circle span { font-size: 13px; font-weight: 400; margin-top: 4px; }
   </style>
 </head>
 <body>
-  <div class="top-bar">
+  <div class="top">
     <h1>Adhkār & Tasbīḥ</h1>
     <div>
-      <button id="resetAllBtn" class="icon-btn">↺ Reset</button>
-      <button id="themeBtn" class="icon-btn">🌙 Dark</button>
+      <button id="resetAllBtn" class="btn">↺ Reset</button>
+      <button id="themeBtn" class="btn">🌙 Dark</button>
     </div>
   </div>
-
   <div class="tabs">
-    <button class="tab-btn active" data-tab="morning">☀️ Morning</button>
-    <button class="tab-btn" data-tab="evening">🌆 Evening</button>
-    <button class="tab-btn" data-tab="salah">🕌 After Ṣalāh</button>
-    <button class="tab-btn" data-tab="sleep">🛏️ Sleep</button>
-    <button class="tab-btn" data-tab="tasbih">📿 Tasbīḥ</button>
+    <button class="tab active" data-tab="morning">☀️ Morning</button>
+    <button class="tab" data-tab="evening">🌆 Evening</button>
+    <button class="tab" data-tab="salah">🕌 After Ṣalāh</button>
+    <button class="tab" data-tab="sleep">🛏️ Sleep</button>
+    <button class="tab" data-tab="tasbih">📿 Tasbīḥ</button>
   </div>
-
-  <div id="progressWrap" class="progress-bar-wrap">
-    <div id="progressFill" class="progress-fill"></div>
-  </div>
-
-  <div id="contentArea" class="cards-list"></div>
-
-  <script>
-    const AYAT_AL_KURSI = {
-      target: 1,
-      title: 'Ayat al-Kursi (2:255)',
-      arabic: 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ',
-      translit: 'Allāhu lā ilāha illā Huwal-Ḥayyul-Qayyūm, lā taʾkhudhuhu sinatun wa lā nawm, lahu mā fis-samāwāti wa mā fil-arḍ, man dhalladhī yashfaʿu ʿindahu illā biʾidhnih, yaʿlamu mā bayna aydīhim wa mā khalfahum, wa lā yuḥīṭūna bishayʾin min ʿilmihi illā bimā shāʾ, wasiʿa kursiyyuhus-samāwāti wal-arḍ, wa lā yaʾūduhu ḥifẓuhumā, wa Huwal-ʿAliyyul-ʿAẓīm.',
-      translation: 'Allah! There is no deity worthy of worship except Him, the Ever-Living, the Sustainer of all existence. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth. Who is it that can intercede with Him except by His permission? He knows what is before them and what will be after them, and they encompass not a thing of His knowledge except for what He wills. His Kursi extends over the heavens and the earth, and their preservation tires Him not. And He is the Most High, the Most Great.'
-    };
-
-    const QUL_1 = {
-      target: 3,
-      title: 'Surah Al-Ikhlāṣ (112)',
-      arabic: 'قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ',
-      translit: 'Qul Huwallāhu Aḥad. Allāhuṣ-Ṣamad. Lam yalid wa lam yūlad. Wa lam yakun lahu kufuwan aḥad.',
-      translation: 'Say, "He is Allah, [who is] One, Allah, the Eternal Refuge. He neither begets nor is born, nor is there to Him any equivalent."'
-    };
-
-    const QUL_2 = {
-      target: 3,
-      title: 'Surah Al-Falaq (113)',
-      arabic: 'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ',
-      translit: 'Qul aʿūdhu birabbil-falaq. Min sharri mā khalaq. Wa min sharri ghāsiqin idhā waqab. Wa min sharrin-naffāthāti fil-ʿuqad. Wa min sharri ḥāsidin idhā ḥasad.',
-      translation: 'Say, "I seek refuge in the Lord of daybreak from the evil of that which He created, and from the evil of darkness when it settles, and from the evil of the blowers in knots, and from the evil of an envier when he envies."'
-    };
-
-    const QUL_3 = {
-      target: 3,
-      title: 'Surah An-Nās (114)',
-      arabic: 'قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ',
-      translit: 'Qul aʿūdhu birabbin-nās. Malikin-nās. Ilāhin-nās. Min sharril-waswāsil-khannās. Alladhī yuwaswisu fī ṣudūrin-nās. Minal-jinnati wan-nās.',
-      translation: 'Say, "I seek refuge in the Lord of mankind, the Sovereign of mankind, the God of mankind, from the evil of the retreating whisperer who whispers [evil] into the breasts of mankind—from among the jinn and mankind."'
-    };
-
-    const ADHKAR_DATA = {
-      morning: new Array(
-        Object.assign({ id: 'm1' }, AYAT_AL_KURSI),
-        Object.assign({ id: 'm2a' }, QUL_1),
-        Object.assign({ id: 'm2b' }, QUL_2),
-        Object.assign({ id: 'm2c' }, QUL_3),
-        {
-          id: 'm3',
-          target: 1,
-          title: 'Morning Remembrance',
-          arabic: 'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَٰذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَٰذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ',
-          translit: 'Aṣbaḥnā wa aṣbaḥal-mulku lillāh, wal-ḥamdu lillāh, lā ilāha illAllāhu waḥdahu lā sharīka lah, lahul-mulku wa lahul-ḥamdu wa Huwa ʿalā kulli shayʾin Qadīr. Rabbi asʾaluka khayra mā fī hādhal-yawmi wa khayra mā baʿdah, wa aʿūdhu bika min sharri mā fī hādhal-yawmi wa sharri mā baʿdah.',
+  <div id="progressWrap" class="bar"><div id="progressFill" class="fill"></div></div>
+  <div id="contentArea" class="list"></div>
+  <script src="app.js"></script>
+</body>
+</html>
