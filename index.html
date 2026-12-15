@@ -1,1 +1,230 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adhkar & Tasbih</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --subtext: #334155;
+      --muted: #64748b;
+      --accent: #047857;
+      --accent-soft: #ecfdf5;
+      --accent-border: #a7f3d0;
+      --border: #e2e8f0;
+      --done-bg: #f0fdf4;
+    }
+    body.dark {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --subtext: #cbd5e1;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-soft: #064e3b;
+      --accent-border: #065f46;
+      --border: #334155;
+      --done-bg: #052e16;
+    }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.2s, color 0.2s;
+      user-select: none;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+    .icon-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      font-size: 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      flex: 1;
+      white-space: nowrap;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--subtext);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #047857;
+      color: white;
+      border-color: #047857;
+    }
+    .progress-bar-wrap {
+      background: var(--border);
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      background: var(--accent);
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .dhikr-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .dhikr-card.completed {
+      background: var(--done-bg);
+      border-color: var(--accent);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .reset-single {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .arabic {
+      font-size: 25px;
+      line-height: 1.9;
+      text-align: right;
+      margin: 8px 0 12px;
+      color: var(--text);
+    }
+    .translit {
+      font-size: 14px;
+      font-style: italic;
+      color: var(--accent);
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+    .translation {
+      font-size: 14px;
+      color: var(--subtext);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .tap-area {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      background: #047857;
+      color: white;
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+    .dhikr-card.completed .tap-area {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+    .free-tasbih {
+      text-align: center;
+      padding: 24px 16px;
+    }
+    .big-circle {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: #047857;
+      color: white;
+      border: none;
+      font-size: 48px;
+      font-weight: 700;
+      margin: 20px auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 8px 24px rgba(4, 120, 87, 0.3);
+      cursor: pointer;
+    }
+    .big-circle span {
+      font-size: 13px;
+      font-weight: 400;
+      opacity: 0.9;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <h1>Adhkār & Tasbīḥ</h1>
+    <div>
+      <button id="resetAllBtn" class="icon-btn">↺ Reset</button>
+      <button id="themeBtn" class="icon-btn">🌙 Dark</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="morning">☀️ Morning</button>
+    <button class="tab-btn" data-tab="evening">🌆 Evening</button>
+    <button class="tab-btn" data-tab="salah">🕌 After Ṣalāh</button>
+    <button class="tab-btn" data-tab="tasbih">📿 Free Tasbīḥ</button>
+  </div>
+
+  <div id="progressWrap" class="progress-bar-wrap">
+    <div id="progressFill" class="progress-fill"></div>
+  </div>
+
+  <div id="contentArea" class="cards-list"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
