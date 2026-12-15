@@ -1,10 +1,14 @@
+window.onerror = function(msg, url, line) {
+  document.getElementById('contentArea').innerHTML = '<div class="card">Error on line ' + line + ': ' + msg + '</div>';
+};
+
 const contentArea = document.getElementById('contentArea');
 const progressWrap = document.getElementById('progressWrap');
 const progressFill = document.getElementById('progressFill');
 const themeBtn = document.getElementById('themeBtn');
 const resetAllBtn = document.getElementById('resetAllBtn');
 
-const api = ['https:/', 'api.alquran.cloud', 'v1'].join('/');
+const api = 'https://' + 'api.alquran.cloud' + '/v1';
 let tab = 'morning';
 const day = new Date().toISOString().slice(0, 10);
 let state = JSON.parse(localStorage.getItem('adhkarState') || '{}');
