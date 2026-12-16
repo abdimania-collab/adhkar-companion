@@ -1,54 +1,47 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Adhkar & Tasbih</title>
-  <style>
-    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --sub: #334155; --muted: #64748b; --acc: #047857; --soft: #ecfdf5; --bdr: #e2e8f0; --done: #f0fdf4; }
-    body.dark { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --sub: #cbd5e1; --muted: #94a3b8; --acc: #10b981; --soft: #064e3b; --bdr: #334155; --done: #052e16; }
-    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px 16px 60px; background: var(--bg); color: var(--text); user-select: none; }
-    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-    h1 { margin: 0; font-size: 24px; }
-    .btn { background: var(--card); color: var(--text); border: 1px solid var(--bdr); padding: 6px 12px; font-size: 13px; border-radius: 999px; cursor: pointer; }
-    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px; }
-    .tab { flex: 1; white-space: nowrap; padding: 10px 12px; border-radius: 999px; border: 1px solid var(--bdr); background: var(--card); color: var(--sub); font-size: 14px; font-weight: 500; cursor: pointer; }
-    .tab.active { background: #047857; color: #fff; border-color: #047857; }
-    .bar { background: var(--bdr); height: 8px; border-radius: 999px; overflow: hidden; margin-bottom: 18px; }
-    .fill { background: var(--acc); height: 100%; width: 0%; transition: width 0.3s; }
-    .list { display: flex; flex-direction: column; gap: 16px; }
-    .card { background: var(--card); border: 1px solid var(--bdr); border-radius: 16px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
-    .card.done { background: var(--done); border-color: var(--acc); }
-    .ctop { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .badge { font-size: 12px; font-weight: 600; color: var(--acc); background: var(--soft); padding: 4px 10px; border-radius: 999px; }
-    .rst { background: none; border: none; color: var(--muted); font-size: 15px; cursor: pointer; }
-    .ar { font-size: 24px; line-height: 1.95; text-align: right; margin: 8px 0 14px; }
-    .tr { font-size: 14px; font-style: italic; color: var(--acc); margin-bottom: 10px; line-height: 1.6; }
-    .en { font-size: 14px; color: var(--sub); line-height: 1.65; margin-bottom: 16px; }
-    .tap { width: 100%; padding: 14px; border-radius: 12px; border: none; background: #047857; color: #fff; font-size: 17px; font-weight: 600; cursor: pointer; }
-    .card.done .tap { background: var(--soft); color: var(--acc); border: 1px solid var(--acc); }
-    .tasbih { text-align: center; padding: 24px 16px; }
-    .circle { width: 200px; height: 200px; border-radius: 50%; background: #047857; color: #fff; border: none; font-size: 48px; font-weight: 700; margin: 20px auto; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; }
-    .circle span { font-size: 13px; font-weight: 400; margin-top: 4px; }
-  </style>
-</head>
-<body>
-  <div class="top">
-    <h1>Adhkār & Tasbīḥ</h1>
-    <div>
-      <button id="resetAllBtn" class="btn">↺ Reset</button>
-      <button id="themeBtn" class="btn">🌙 Dark</button>
-    </div>
-  </div>
-  <div class="tabs">
-    <button class="tab active" data-tab="morning">☀️ Morning</button>
-    <button class="tab" data-tab="evening">🌆 Evening</button>
-    <button class="tab" data-tab="salah">🕌 After Ṣalāh</button>
-    <button class="tab" data-tab="sleep">🛏️ Sleep</button>
-    <button class="tab" data-tab="tasbih">📿 Tasbīḥ</button>
-  </div>
-  <div id="progressWrap" class="bar"><div id="progressFill" class="fill"></div></div>
-  <div id="contentArea" class="list"></div>
-  <script src="app.js?v=2"></script>
-</body>
-</html>
+window.ADHKAR_FULL = {
+  morning: new Array(
+    { id: 'm1', t: 1, title: '1. Ayat al-Kursi (2:255)', ref: '2:255', tr: 'Allahu la ilaha illa Huwal-Hayyul-Qayyum...' },
+    { id: 'm2', t: 3, title: '2. Surah Al-Ikhlas (112)', surah: 112, tr: 'Qul Huwallahu Ahad. Allahus-Samad...' },
+    { id: 'm3', t: 3, title: '3. Surah Al-Falaq (113)', surah: 113, tr: 'Qul audhu birabbil-falaq...' },
+    { id: 'm4', t: 3, title: '4. Surah An-Nas (114)', surah: 114, tr: 'Qul audhu birabbin-nas...' },
+    { id: 'm5', t: 1, title: '5. Morning Sovereignty & Praise', ar: 'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَٰذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَٰذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ', tr: 'Asbahna wa asbahal-mulku lillah, wal-hamdu lillah, la ilaha illAllahu wahdahu la sharika lah, lahul-mulku wa lahul-hamdu wa Huwa ala kulli shayin Qadir. Rabbi asaluka khayra ma fi hadhal-yawmi wa khayra ma badah, wa audhu bika min sharri ma fi hadhal-yawmi wa sharri ma badah.', en: 'We have reached the morning and at this very time all sovereignty belongs to Allah, and all praise is for Allah. None has the right to be worshipped except Allah alone, without partner; to Him belongs all sovereignty and praise and He is over all things omnipotent. My Lord, I ask You for the good of this day and the good of what follows it, and I seek refuge in You from the evil of this day and the evil of what follows it.' },
+    { id: 'm6', t: 1, title: '6. Entering the Morning by Allah', ar: 'اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ', tr: 'Allahumma bika asbahna, wa bika amsayna, wa bika nahya, wa bika namutu wa ilaykan-nushur.', en: 'O Allah, by Your leave we have reached the morning and by Your leave we have reached the evening, by Your leave we live and die and unto You is our resurrection.' },
+    { id: 'm7', t: 1, title: '7. Sayyid al-Istighfar', ar: 'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ', tr: 'Allahumma Anta Rabbi la ilaha illa Ant, khalaqtani wa ana abduk, wa ana ala ahdika wa wadika mastatat, audhu bika min sharri ma sanat, abuu laka binimatika alayya, wa abuu bidhanbi faghfir li fa-innahu la yaghfirudh-dhunuba illa Ant.', en: 'O Allah, You are my Lord, none has the right to be worshipped except You. You created me and I am Your servant, and I abide to Your covenant and promise as best I can. I seek refuge in You from the evil of what I have done. I acknowledge Your favor upon me and I acknowledge my sin, so forgive me, for verily none can forgive sins except You.' },
+    { id: 'm8', t: 4, title: '8. Witnessing Oneness (4x)', ar: 'اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَٰهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ', tr: 'Allahumma inni asbahtu ushhiduka, wa ushhidu hamalata arshika, wa malaikataka, wa jamia khalqika, annaka AntAllahu la ilaha illa Anta wahdaka la sharika laka, wa anna Muhammadan abduka wa Rasuluk.', en: 'O Allah, verily I have reached the morning and call on You, the bearers of Your Throne, Your angels, and all creation to witness that You are Allah, none has the right to be worshipped except You alone, without partner, and that Muhammad is Your Servant and Messenger.' },
+    { id: 'm9', t: 1, title: '9. Gratitude for Every Blessing', ar: 'اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ', tr: 'Allahumma ma asbaha bi min nimatin aw bi-ahadin min khalqika faminka wahdaka la sharika laka, falakal-hamdu wa lakash-shukr.', en: 'O Allah, whatever blessing has been received by me or anyone of Your creation is from You alone, You have no partner. All praise and thanks are due to You.' },
+    { id: 'm10', t: 3, title: '10. Well-Being in Body, Hearing & Sight', ar: 'اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَٰهَ إِلَّا أَنْتَ', tr: 'Allahumma afini fi badani, Allahumma afini fi sami, Allahumma afini fi basari, la ilaha illa Ant.', en: 'O Allah, grant my body health, O Allah, grant my hearing health, O Allah, grant my sight health. None has the right to be worshipped except You.' },
+    { id: 'm11', t: 7, title: '11. Sufficiency in Allah (7x)', ar: 'حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ', tr: 'HasbiyAllahu la ilaha illa Huwa, alayhi tawakkaltu wa Huwa Rabbul-Arshil-Adhim.', en: 'Allah is sufficient for me. There is none worthy of worship but Him. I have placed my trust in Him, He is Lord of the Majestic Throne.' },
+    { id: 'm12', t: 1, title: '12. Pardon & Security in Both Worlds', ar: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي', tr: 'Allahumma inni asalukal-afwa wal-afiyata fid-dunya wal-akhirah, Allahumma inni asalukal-afwa wal-afiyata fi dini wa dunyaya wa ahli wa mali, Allahummastur awrati wa amin rawati.', en: 'O Allah, I ask You for pardon and well-being in this life and the next. O Allah, I ask You for pardon and well-being in my religion, my worldly affairs, my family, and my wealth. O Allah, conceal my faults and calm my fears.' }
+  ),
+  evening: new Array(
+    { id: 'e1', t: 1, title: '1. Ayat al-Kursi (2:255)', ref: '2:255', tr: 'Allahu la ilaha illa Huwal-Hayyul-Qayyum...' },
+    { id: 'e2', t: 3, title: '2. Surah Al-Ikhlas (112)', surah: 112, tr: 'Qul Huwallahu Ahad...' },
+    { id: 'e3', t: 3, title: '3. Surah Al-Falaq (113)', surah: 113, tr: 'Qul audhu birabbil-falaq...' },
+    { id: 'e4', t: 3, title: '4. Surah An-Nas (114)', surah: 114, tr: 'Qul audhu birabbin-nas...' },
+    { id: 'e5', t: 1, title: '5. Evening Sovereignty & Praise', ar: 'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ', tr: 'Amsayna wa amsal-mulku lillah, wal-hamdu lillah, la ilaha illAllahu wahdahu la sharika lah, lahul-mulku wa lahul-hamdu wa Huwa ala kulli shayin Qadir.', en: 'We have reached the evening and at this very time all sovereignty belongs to Allah, and all praise is for Allah. None has the right to be worshipped except Allah alone, without partner.' },
+    { id: 'e6', t: 1, title: '6. Entering the Evening by Allah', ar: 'اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ', tr: 'Allahumma bika amsayna, wa bika asbahna, wa bika nahya, wa bika namutu wa ilaykal-masir.', en: 'O Allah, by Your leave we have reached the evening and by Your leave we have reached the morning, by Your leave we live and die and unto You is our return.' },
+    { id: 'e7', t: 1, title: '7. Sayyid al-Istighfar', ar: 'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ', tr: 'Allahumma Anta Rabbi la ilaha illa Ant, khalaqtani wa ana abduk...', en: 'O Allah, You are my Lord, none has the right to be worshipped except You. You created me and I am Your servant... so forgive me, for verily none can forgive sins except You.' },
+    { id: 'e8', t: 3, title: '8. Protection from All Harm', ar: 'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ', tr: 'Bismillahilladhi la yadurru maasmihi shayun fil-ardi wa la fis-samai wa Huwas-Samiul-Alim.', en: 'In the Name of Allah with Whose Name nothing is harmed on earth nor in the heavens, and He is the All-Hearing, the All-Knowing.' },
+    { id: 'e9', t: 3, title: '9. Contentment with Allah & Islam', ar: 'رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا', tr: 'Raditu billahi Rabban, wa bil-Islami dinan, wa bi-Muhammadin (sallAllahu alayhi wa sallam) Nabiyya.', en: 'I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad ﷺ as my Prophet.' },
+    { id: 'e10', t: 1, title: '10. Ya Hayyu Ya Qayyum', ar: 'يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَىٰ نَفْسِي طَرْفَةَ عَيْنٍ', tr: 'Ya Hayyu Ya Qayyum bi-rahmatika astaghith, aslih li shani kullahu wa la takilni ila nafsi tarfata ayn.', en: 'O Ever-Living, O Self-Subsisting, by Your mercy I seek assistance; rectify for me all of my affairs and do not leave me to myself, even for the blink of an eye.' },
+    { id: 'e11', t: 3, title: '11. Refuge in Allah’s Words', ar: 'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ', tr: 'Audhu bikalimatillahit-tammati min sharri ma khalaq.', en: 'I seek refuge in the perfect words of Allah from the evil of that which He has created.' },
+    { id: 'e12', t: 100, title: '12. Daily Tasbih (100x)', ar: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', tr: 'SubhanAllahi wa bihamdih.', en: 'Glory and praise be to Allah.' }
+  ),
+  salah: new Array(
+    { id: 's1', t: 3, title: 'Seeking Forgiveness', ar: 'أَسْتَغْفِرُ اللَّهَ', tr: 'Astaghfirullah.', en: 'I seek the forgiveness of Allah.' },
+    { id: 's2', t: 1, title: 'Peace & Blessing', ar: 'اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ', tr: 'Allahumma Antas-Salam wa minkas-salam, tabarakta ya Dhal-Jalali wal-Ikram.', en: 'O Allah, You are Peace and from You comes peace. Blessed are You, O Possessor of Majesty and Honor.' },
+    { id: 's3', t: 33, title: 'Tasbih (33x)', ar: 'سُبْحَانَ اللَّهِ', tr: 'SubhanAllah.', en: 'Glory be to Allah.' },
+    { id: 's4', t: 33, title: 'Tahmid (33x)', ar: 'الْحَمْدُ لِلَّهِ', tr: 'Alhamdulillah.', en: 'All praise is for Allah.' },
+    { id: 's5', t: 34, title: 'Takbir (34x)', ar: 'اللَّهُ أَكْبَرُ', tr: 'Allahu Akbar.', en: 'Allah is the Greatest.' },
+    { id: 's6', t: 1, title: 'Ayat al-Kursi (2:255)', ref: '2:255', tr: 'Allahu la ilaha illa Huwal-Hayyul-Qayyum...' }
+  ),
+  sleep: new Array(
+    { id: 'sl1', t: 1, title: 'Ayat al-Kursi (2:255)', ref: '2:255', tr: 'Allahu la ilaha illa Huwal-Hayyul-Qayyum...' },
+    { id: 'sl2', t: 1, title: 'Al-Baqarah (2:285)', ref: '2:285', tr: 'Amanar-Rasulu bima unzila ilayhi mir-Rabbihi...' },
+    { id: 'sl3', t: 1, title: 'Al-Baqarah (2:286)', ref: '2:286', tr: 'La yukallifullahu nafsan illa wusaha...' },
+    { id: 'sl4', t: 1, title: 'Before Sleeping', ar: 'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا', tr: 'BismikAllahumma amutu wa ahya.', en: 'In Your Name, O Allah, I die and I live.' },
+    { id: 'sl5', t: 33, title: 'Bedtime Tasbih (33x)', ar: 'سُبْحَانَ اللَّهِ', tr: 'SubhanAllah.', en: 'Glory be to Allah (33 times).' },
+    { id: 'sl6', t: 33, title: 'Bedtime Tahmid (33x)', ar: 'الْحَمْدُ لِلَّهِ', tr: 'Alhamdulillah.', en: 'All praise is for Allah (33 times).' },
+    { id: 'sl7', t: 34, title: 'Bedtime Takbir (34x)', ar: 'اللَّهُ أَكْبَرُ', tr: 'Allahu Akbar.', en: 'Allah is the Greatest (34 times).' }
+  )
+};
